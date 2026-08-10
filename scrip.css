@@ -1,0 +1,28 @@
+async function IniciarCamera() {
+const video = document.getElementById('video');
+
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+    } catch (error) {
+        console.error('Erro ao acessar a câmera: ', error);
+        alert('Ops! Voce Precisa permitir o acesso a camera ');
+    }
+}
+
+document.querySelector('#btn-foto').addEventListener('click', () => {
+    const video = document.querySelector('#video');
+    const canvas = document.querySelector('canvas');
+    const foto = document.querySelector('#foto-resultado');
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext('2d');
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const data = canvas.toDataURL('image/png');
+    foto.src = data;
+    foto.style.display = 'block';
+});
+IniciarCamera();

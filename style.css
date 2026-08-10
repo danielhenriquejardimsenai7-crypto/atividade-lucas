@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #d6c2a3;
+    color: #3e2c1c;
+    font-family: Georgia, 'Times New Roman', serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    padding: 30px;
+}
+
+.camera-container {
+    width: 90%;
+    max-width: 700px;
+
+    background: #eee0c5;
+    padding: 25px;
+
+    border: 8px solid #5a3d27;
+    border-radius: 12px;
+
+    box-shadow:
+        8px 8px 0 #8b6b4a,
+        15px 15px 25px rgba(62, 44, 28, 0.35);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    position: relative;
+}
+
+.camera-container::before {
+    content: "VINTAGE CAMERA";
+    position: absolute;
+    top: -25px;
+    left: 30px;
+
+    background: #5a3d27;
+    color: #eee0c5;
+
+    padding: 5px 15px;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#video {
+    width: 100%;
+    max-height: 450px;
+
+    object-fit: cover;
+
+    background: #241b14;
+
+    border: 6px solid #3e2c1c;
+    border-radius: 5px;
+
+    filter: sepia(25%) contrast(90%) saturate(80%);
+
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+#btn-foto {
+    width: 200px;
+    padding: 15px;
+
+    background: #8b3e2f;
+    color: #f5e8cf;
+
+    border: 4px solid #5a2b21;
+    border-radius: 5px;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 4px 4px 0 #3e2c1c;
+
+    transition: 0.2s;
+}
+
+#btn-foto:hover {
+    background: #a84b3a;
+    transform: translateY(-2px);
+}
+
+#btn-foto:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #3e2c1c;
+}
+
+
+#perfil-card {
+    width: 90%;
+    max-width: 700px;
+
+    margin-top: 35px;
+    padding: 25px;
+
+    background: #eee0c5;
+
+    border: 5px solid #5a3d27;
+    border-radius: 5px;
+
+    text-align: center;
+
+    box-shadow: 8px 8px 0 #8b6b4a;
+}
+
+#perfil-card h3 {
+    margin-bottom: 20px;
+
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+#foto-resultado {
+    display: none;
+
+    width: 230px;
+    height: 230px;
+
+    object-fit: cover;
+
+    margin: auto;
+
+    border: 10px solid #f5e8cf;
+    outline: 3px solid #5a3d27;
+
+    filter: sepia(35%) contrast(90%) saturate(75%);
+
+    box-shadow: 5px 5px 0 #8b6b4a;
+}
